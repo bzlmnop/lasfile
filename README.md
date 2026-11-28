@@ -98,6 +98,14 @@ lasfile.error_check(las.well)
 ```
 
 
+### Other functions
+```python
+lasfile.read('path/to/file.las')            # same as LASFile(file_path=...)
+lasfile.api_from_las('path/to/file.las')    # str path or LASFile; returns an APINumber or None
+las.get_api()                               # same lookup on an existing LASFile
+```
+`api_from_las` / `get_api` look in the Well section for mnemonics `UWI` or `API` (case-insensitive), keep the values that `apinum.APINumber` accepts, and return the first one when all share the same 10 digits, otherwise the longest. They return `None` if there is no Well section or no valid value. `lasfile` imports `apinum`.
+
 ## License
 [MIT](https://choosealicense.com/licenses/mit/)
 ```
